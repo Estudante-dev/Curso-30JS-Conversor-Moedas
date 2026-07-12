@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Conversor de Moedas com taxas de câmbio atualizadas em tempo real."
+    />
+    <title>Câmbio Agora — Conversor de Moedas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <main class="app">
+      <header class="brand">
+        <p class="brand__mark">Câmbio Agora</p>
+        <h1 class="brand__title">Converta moedas com taxas atualizadas</h1>
+        <p class="brand__subtitle">
+          Informe o valor, escolha as moedas e veja o resultado na hora.
+        </p>
+      </header>
+
+      <form class="converter" id="converter-form" novalidate>
+        <div class="field">
+          <label for="amount">Valor</label>
+          <input
+            type="number"
+            id="amount"
+            name="amount"
+            inputmode="decimal"
+            min="0"
+            step="any"
+            placeholder="0,00"
+            value="1"
+            required
+            aria-describedby="amount-error"
+          />
+          <p class="field__error" id="amount-error" role="alert" hidden>
+            Informe um valor maior ou igual a zero.
+          </p>
+        </div>
+
+        <div class="currency-row">
+          <div class="field">
+            <label for="from-currency">De</label>
+            <select id="from-currency" name="from-currency" required>
+              <option value="BRL" selected>Real (BRL)</option>
+              <option value="USD">Dólar Americano (USD)</option>
+              <option value="EUR">Euro (EUR)</option>
+              <option value="GBP">Libra Esterlina (GBP)</option>
+              <option value="JPY">Iene Japonês (JPY)</option>
+              <option value="CAD">Dólar Canadense (CAD)</option>
+              <option value="AUD">Dólar Australiano (AUD)</option>
+              <option value="CHF">Franco Suíço (CHF)</option>
+              <option value="ARS">Peso Argentino (ARS)</option>
+            </select>
+          </div>
+
+          <button
+            type="button"
+            class="swap-btn"
+            id="swap-btn"
+            aria-label="Inverter moedas de origem e destino"
+            title="Inverter moedas"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 16V4M7 4L3 8M7 4L11 8" />
+              <path d="M17 8V20M17 20L21 16M17 20L13 16" />
+            </svg>
+          </button>
+
+          <div class="field">
+            <label for="to-currency">Para</label>
+            <select id="to-currency" name="to-currency" required>
+              <option value="BRL">Real (BRL)</option>
+              <option value="USD" selected>Dólar Americano (USD)</option>
+              <option value="EUR">Euro (EUR)</option>
+              <option value="GBP">Libra Esterlina (GBP)</option>
+              <option value="JPY">Iene Japonês (JPY)</option>
+              <option value="CAD">Dólar Canadense (CAD)</option>
+              <option value="AUD">Dólar Australiano (AUD)</option>
+              <option value="CHF">Franco Suíço (CHF)</option>
+              <option value="ARS">Peso Argentino (ARS)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="convert-btn" id="convert-btn">
+          Converter
+        </button>
+
+        <div
+          class="result"
+          id="result"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          <p class="result__label">Resultado</p>
+          <p class="result__value" id="result-value"></p>
+          <p class="result__rate" id="result-rate"></p>
+        </div>
+
+        <p class="status" id="status" aria-live="polite"></p>
+      </form>
+    </main>
+
+    <script src="js/app.js" defer></script>
+  </body>
+</html>
